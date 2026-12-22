@@ -14,10 +14,38 @@
 .dash header,.dash .primary,.dash button[aria-pressed=true]{background:#d52108}.dash .primary,.dash button,.sim .primary{border-radius:40px}.dash h1,.sim h1{font-weight:820}.sim header,.sim .primary,.sim .actions button[aria-pressed=true]{background:#c20062}.sim .phone{color:#c20062}.square .panel,.square aside,.square button,.square .primary{border-radius:5px}.square{background:#fff}.square aside{background:#101010}.square progress{accent-color:#157b55}.sheet .unit{background:linear-gradient(to right,#f3f9f3 54%,white 54%);padding:11px;border:1px solid #d3ded9;border-top:0}.sheet .receipt{margin:0;background:#e4ede7;padding:9px}.sheet .panel,.sheet aside{border-radius:5px}.bank header b{font-family:Georgia,serif;font-style:italic}.bank header{border-bottom:3px solid #bf202e}.bank .primary,.bank .actions button[aria-pressed=true]{background:#00699b}.bank aside,.bank .panel,.bank #result,.bank button,.bank .primary{border-radius:6px}.bank #result{border-left:4px solid #0083ba;background:#eff7fc}.bank .file{background:#e9f0f6;color:#0d3b5c}.bank .unit{background:white;color:#102337;border-bottom:1px solid #d3dee8}
 @media(max-width:520px){.unit,.ledger .unit,.terminal .unit{font-size:12px}.panel{padding:14px}.terminal .unit{display:block;overflow-wrap:anywhere}.terminal .unit b{display:block;text-align:left}.phone{margin-bottom:2px}.spread b{max-width:78%}.spread button{font-size:12px}.mobile .panel{padding:14px}.path{flex-wrap:wrap}.unit b{max-width:55%}}
 }
+
+.why{border-top:1px solid #35424e;padding:18px 0 10px}
+.why h2{font-size:21px;line-height:1.25;margin:0 0 5px}
+.why table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;line-height:1.45}
+.why th,.why td{padding:11px 20px 11px 0;vertical-align:top}
+.why thead th{color:var(--pop);font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.06em;text-transform:uppercase}
+.why tbody tr{border-top:1px solid #283543}
+.why tbody th{width:24%;font-weight:600}
+.why td{color:#c4d1df}.why td:last-child{padding-right:0}.why strong{color:#e6f0fc;font-weight:600}
+@media(max-width:680px){
+.why table,.why tbody,.why tr,.why tbody th,.why td{display:block;width:100%}
+.why thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.why tbody th{color:var(--pop);padding:12px 0 3px}
+.why td{padding:0 0 12px}
+}
+@media print{.why{display:none}}
 </style>
 <body class="terminal code"><header><b>Cognition</b><span>Independent product concept</span></header><main><div class="wrap"><section><span class="kicker">Migration review</span><h1>Give Devin the next batch of imports.</h1><p class="desc">A maintainer can split a migration by change type before assigning more tickets. Compare human review time and regressions for each task type.</p><a class="primary" href="sandbox.html">Explore the model ↗</a><a class="alt" href="#pilot" id="jump">Pilot plan ↓</a></section>
 <aside><div class="spread"><b>platform / upgrade-18</b><button id="reset">Reset</button></div><div class="panel"><div class="file">src/migrate.ts</div><div id="evidence"><div class="unit"><span>import { parse } from &#x27;v2&#x27;</span><b>2 pairs</b></div><div class="unit"><span>Manual</span><b>90 min</b></div><div class="unit"><span>Devin + review</span><b>40 min</b></div><div class="unit"><span>Regression watch</span><b>0 open</b></div></div><div class="actions"><button aria-pressed="true">Queue 2 import pairs</button><button aria-pressed="false">Reproduce regression</button></div><div id="result" aria-live="polite"><strong>Imports · 90 → 40 min</strong><p>Scope saved for maintainer review. The adapter regression stays open.</p></div></div></aside></div>
-<div class="measure"><small>What to measure</small><b>Human minutes per ticket after seven days</b></div><details id="pilot"><summary>Proposed pilot and stop conditions</summary><p>Devin’s guide favors repeatable work with clear tests. I’d ask the platform lead to name a release owner, then pair similar tickets within each repository. Give the engineer a test fixture and a sandbox branch. Keep merges with maintainers.</p><p>Randomize within repo and complexity for two weeks. Track total human minutes per assigned ticket, including abandoned work. Wait seven days after merge for defects. Require ≥25% savings and zero regressions to extend the trial. Pause on any regression and return the batch to maintainers. Check reviewer queues separately.</p></details>
+<div class="measure"><small>What to measure</small><b>Human minutes per ticket after seven days</b></div>
+<section class="why" aria-labelledby="why-title">
+<h2 id="why-title">Why me</h2>
+<table aria-labelledby="why-title">
+<thead><tr><th scope="col">Role</th><th scope="col">How I’ve done the work</th></tr></thead>
+<tbody>
+<tr><th scope="row">Product Manager</th><td>At <strong>Capturely</strong>, a startup, I interviewed prospects and launched an internal AI tool that cut account research time by 70%.</td></tr>
+<tr><th scope="row">Solutions Consultant</th><td>At <strong>Women in AI</strong>, I turn sponsor and startup goals into partnership plans, lead onboarding and use AI to prioritize requests.</td></tr>
+<tr><th scope="row">Technical Program Manager</th><td>At <strong>ISE</strong>, I resolved data gaps with our industry partner and ran an AI pilot with 20 technicians across 150 cases.</td></tr>
+<tr><th scope="row">Software Engineer</th><td>At <strong>Wells Fargo</strong>, I built Python and SQL checks across 6+ systems, reducing reconciliation issues by 20%.</td></tr>
+</tbody></table>
+</section>
+<details id="pilot"><summary>Proposed pilot and stop conditions</summary><p>Devin’s guide favors repeatable work with clear tests. I’d ask the platform lead to name a release owner, then pair similar tickets within each repository. Give the engineer a test fixture and a sandbox branch. Keep merges with maintainers.</p><p>Randomize within repo and complexity for two weeks. Track total human minutes per assigned ticket, including abandoned work. Wait seven days after merge for defects. Require ≥25% savings and zero regressions to extend the trial. Pause on any regression and return the batch to maintainers. Check reviewer queues separately.</p></details>
 <div id="print"><h2>Two outcomes to test</h2><p><b>Imports · 90 → 40 min</b> · Scope saved for maintainer review. The adapter regression stays open.</p><p><b>Adapters · 140 → 165 min</b> · A failing adapter gets a test fixture before another batch. No changes merge.</p><h2>Design</h2><p>Devin’s guide favors repeatable work with clear tests. I’d ask the platform lead to name a release owner, then pair similar tickets within each repository. Give the engineer a test fixture and a sandbox branch. Keep merges with maintainers.</p><h2>Pilot</h2><p>Randomize within repo and complexity for two weeks. Track total human minutes per assigned ticket, including abandoned work. Wait seven days after merge for defects. Require ≥25% savings and zero regressions to extend the trial. Pause on any regression and return the batch to maintainers. Check reviewer queues separately.</p></div></main><footer><span>Shalaka Deshpande · Simulated data</span><a href="https://docs.devin.ai/use-cases/index">Product context ↗</a></footer>
 <script>
 const states=[['Imports · 90 → 40 min','Scope saved for maintainer review. The adapter regression stays open.'],['Adapters · 140 → 165 min','A failing adapter gets a test fixture before another batch. No changes merge.']],buttons=[...document.querySelectorAll('.actions button')],hours=document.querySelector('#hours');

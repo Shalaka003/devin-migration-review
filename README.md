@@ -1,4 +1,4 @@
-# Flight search on Southwest.com
+# Devin onboarding strategy for Southwest.com
 
 [Open the case study](https://shalaka003.github.io/devin-migration-review/) · [Read the three-page brief](brief.pdf)
 

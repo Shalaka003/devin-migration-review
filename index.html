@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Devin onboarding strategy for Southwest.com · Shalaka Deshpande</title><style>
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="brief-version" content="2026122301"><title>Devin onboarding strategy for Southwest.com · Shalaka Deshpande</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f5;color:#191919;font:15px/1.48 'Helvetica Neue',Arial,sans-serif;--red:#3028af;--line:#d5d4d4;--green:#191919}
 main,nav,footer{width:min(1100px,90%);margin:auto}
 nav,footer,.between,.tabs,.route,.band,.slip{display:flex;align-items:center;justify-content:space-between}
@@ -76,4 +76,39 @@ document.querySelector('#count').textContent=i?'12 flights':'11 flights';
 const out=document.querySelector('#out');out.textContent=i?'Restored':'Missing';out.style.color=i?'#191919':'#3028af';
 reason.textContent=i?'All 12 flights match. The 8 AM flight is back on Southwest.com.':original
 })
+</script><script>
+(() => {
+  if (location.protocol !== 'https:' && location.protocol !== 'http:') return;
+  const url = new URL(location.href);
+  const version = Number(document.querySelector('meta[name="brief-version"]').content);
+  const requested = Number(url.searchParams.get('_brief'));
+  if (url.searchParams.has('_brief')) {
+    url.searchParams.delete('_brief');
+    history.replaceState(history.state, '', url);
+  }
+  let checking = false;
+  async function check() {
+    if (checking || document.hidden || !navigator.onLine) return;
+    checking = true;
+    try {
+      const probe = new URL('index.html', location.href);
+      probe.searchParams.set('_check', String(Date.now()));
+      const response = await fetch(probe, {cache:'no-store', credentials:'omit', redirect:'error'});
+      if (!response.ok) return;
+      const html = await response.text();
+      const next = Number(html.match(/<meta name="brief-version" content="(\d+)">/)?.[1]);
+      if (next > version && next !== requested && !document.hidden) {
+        const fresh = new URL(location.href);
+        fresh.searchParams.set('_brief', String(next));
+        location.replace(fresh);
+      }
+    } catch {
+      // Keep the readable page when the network is unavailable.
+    } finally { checking = false; }
+  }
+  window.addEventListener('pageshow', check);
+  window.addEventListener('online', check);
+  document.addEventListener('visibilitychange', check);
+  setInterval(check, 120000);
+})();
 </script></html>

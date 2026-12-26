@@ -1,13 +1,19 @@
-# Devin onboarding strategy for Southwest.com
+# Cognition — Can Devin catch a missing flight after migration?
 
-[Open the case study](https://shalaka003.github.io/devin-migration-review/) · [Read the three-page brief](brief.pdf)
+Work sample for **Outcomes Strategist** by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/)
 
-A proposed two-week pilot to compare Kiro alone with Kiro plus Devin during Southwest.com’s move to AWS. Use the boarding pass to compare results before and after a sample fix.
+A search can run successfully and still omit a flight. This proposed Southwest.com pilot compares Kiro alone with Kiro plus Devin during an AWS migration.
 
-[![Preview of the flight search case study](preview.png)](https://shalaka003.github.io/devin-migration-review/)
+[Open the demo](https://shalaka003.github.io/devin-migration-review/)  •  [Read the brief](brief.pdf)
 
-The flight, test results and savings example are illustrative. The case study links to Southwest’s migration plans and AWS’s description of Devin in AWS Transform.
+## Try it
 
-Shalaka Deshpande · Outcomes Strategist case study
+Use the boarding pass to compare the same search before and after the sample fix. Check which result changed and what a reviewer still has to verify.
 
-For future updates, increase the numeric brief-version value in index.html when publishing a new revision. Returning browsers use it to check for updates.
+## Decision rule
+
+Over two weeks, replay 20 saved searches. Expand only if all 20 are correct, work per issue falls at least 30% and review time stays flat or falls.
+
+---
+
+Independent proposal with simulated examples. To run locally, open `index.html` in a browser. When publishing changes, increment `brief-version` in `index.html` so returning visitors see the latest brief.
